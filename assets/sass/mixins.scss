@@ -1,0 +1,78 @@
+@mixin common-text {
+    color: #60697b;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 28px;
+}
+
+@mixin progress-wrap {
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+}
+
+@mixin svg-card {
+    .icon-svg {
+        height: 50px;
+        width: 50px;
+    }
+
+    h4 {
+        color: #343f52;
+        font-size: 20px;
+    }
+
+    p {
+        @include common-text;
+    }
+}
+
+@mixin play-btn {
+
+    &::before,
+    &::after {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        border-radius: 50%;
+        background: $theme-color;
+        opacity: 0.8;
+        animation: ripple-1 2s infinite ease-in-out;
+        z-index: -1;
+    }
+
+    &::after {
+        opacity: 0.6;
+        animation: ripple-2 2s infinite ease-in-out;
+        animation-delay: 0.5s;
+    }
+}
+
+@mixin cmn-icon {
+    color: $theme-color;
+    font-size: 16px;
+    height: 20px;
+    width: 20px;
+    line-height: 20px;
+    top: 5px;
+    left: 0;
+    background-color: $themebg-light;
+}
+
+@mixin icon-rounded {
+    span {
+        height: 60px;
+        width: 60px;
+        background-color: $themebg-light;
+
+        i {
+            color: $theme-color;
+            font-size: 28px;
+            line-height: 1;
+        }
+    }
+}
